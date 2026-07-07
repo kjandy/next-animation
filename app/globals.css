@@ -1,26 +1,59 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Tailwind v4 は CSS ファイル内の @theme で design token を定義する
+ * （tailwind.config.js は不要）。ここで定義した --color-* は自動的に
+ * bg-accent / text-fg / border-border のようなユーティリティになる。
+ */
+@theme {
+  --color-bg: #0f141b;
+  --color-surface: #1a212b;
+  --color-surface-2: #232d3a;
+  --color-border: #2e3a49;
+  --color-fg: #e6edf3;
+  --color-muted: #8b98a9;
+  --color-accent: #5eead4;
+  --color-accent-strong: #2dd4bf;
+  --color-danger: #f87171;
+  /* アクセント（明るい teal）の上に乗せる文字色。ボタンなどで使う */
+  --color-ink: #05221d;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-bg text-fg;
+    font-family:
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      'Hiragino Kaku Gothic ProN',
+      'Noto Sans JP',
+      Meiryo,
+      sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  h1 {
+    @apply mb-2 text-[28px] font-bold tracking-tight;
+  }
+
+  h2 {
+    @apply mb-3 mt-10 text-lg;
+  }
+
+  code {
+    @apply rounded-md border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[13px];
+  }
+
+  /* キーボード操作の可視化（アクセシビリティの最低ライン） */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 }
