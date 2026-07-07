@@ -138,7 +138,7 @@ function ParallaxSection({ slide }) {
 export default function FullPageParallax() {
   return (
     <>
-      <main className="mx-auto max-w-2xl px-5 pb-20 pt-8">
+      <main className="mx-auto">
         <div className="mb-2 flex items-center gap-3">
           <Link
             href="/"
