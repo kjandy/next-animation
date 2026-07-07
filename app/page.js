@@ -37,6 +37,24 @@ const demos = [
     title: 'スクロールアニメーション',
     desc: 'whileInView / useScroll / パララックス、発展で animate.css も。',
   },
+  {
+    num: '第10章 発展',
+    href: '/parallax',
+    title: 'パララックス詳細編',
+    desc: 'ref → useScroll → useTransform → style の4手順を、縦/横/拡大で比較。',
+  },
+  {
+    num: '番外編1',
+    href: '/full-page-parallax',
+    title: 'フルページ・パララックス',
+    desc: '実スクロールに連動する写真パララックス。文字は3種類の動き方を比較。',
+  },
+  {
+    num: '番外編2',
+    href: '/underwater-parallax',
+    title: '泡パララックス（シンプル版）',
+    desc: '2枚の泡タイル画像の background-position をずらすだけの手軽な手法。',
+  },
 ];
 
 export default function Home() {

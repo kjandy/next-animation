@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import Link from 'next/link';
 import {
   motion,
+  useInView,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -162,6 +163,32 @@ function Parallax() {
   );
 }
 
+// ⑤ 応用1：animate.cssをuseInViewで発火
+//　  useInView は whileInViewの「発火判定だけ」を取り出したようなフック。
+//    true / falseのbool値が返ってくるので、classNameの出し分けなど
+//    好きな方法で使える。ここではMotion自体のアニメではなく
+//    別ライブラリ animate.cssのクラス名を切り替えるために使っている。
+
+function AnimateCssReveal() {
+  const ref = useRef(null);
+  // once: true … 一度 true になったら false に戻らない（1回だけ再生）
+  // amount: 0.4 … 要素の40%が見えたら true にする
+  const inView = useInView(ref, { amount: 0.4 });
+  return (
+    <div
+      ref={ref}
+      // 画面に入る前は opacity-0（透明）で隠しておき、
+      // 入った瞬間に animate.css の "fadeInUp" アニメ用クラスに切り替える
+      className={inView ? 'animate__animated animate__rubberBand' : 'opacity-0'}
+    >
+      <div className="rounded-xl border border-border bg-surface p-5">
+        animate.css の <code>fadeInUp</code> を、Motion の{' '}
+        <code>useInView</code> で 「画面に入ったら」発火させています。
+      </div>
+    </div>
+  );
+}
+
 export default function ScrollPage() {
   return (
     <main className="mx-auto max-w-2xl px-5 pb-20 pt-8">
@@ -225,11 +252,11 @@ export default function ScrollPage() {
       </p>
       <Parallax />
 
-      <h2 className="mt-10">発展: animate.css × useInView</h2>
+      <h2 className="mt-10">応用1: animate.css × useInView</h2>
       <p className="mt-1 text-[13px] text-muted">
         animate.css は「動き」担当、Motion の useInView は「発火」担当。
       </p>
-      {/* <AnimateCssReveal /> */}
+      <AnimateCssReveal />
 
       {/* スクロール量を確保するための余白 */}
       <div className="h-[40vh]" />
